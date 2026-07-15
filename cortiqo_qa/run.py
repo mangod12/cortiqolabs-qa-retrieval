@@ -1,0 +1,38 @@
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from cortiqo_qa.analysis import DEFAULT_KS, write_reports
+from cortiqo_qa.data import choose_examples, load_hotpot_dev
+from cortiqo_qa.retrieval import retrieve_examples
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run HotpotQA retrieval failure analysis")
+    parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--output-dir", type=Path, default=Path("reports"))
+    parser.add_argument("--max-examples", type=int, default=1000)
+    parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--ks", type=int, nargs="+", default=list(DEFAULT_KS))
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    examples = choose_examples(load_hotpot_dev(args.data_dir), max_examples=args.max_examples, seed=args.seed)
+    results = retrieve_examples(examples)
+    metrics = write_reports(results, examples, args.output_dir, ks=tuple(args.ks))
+
+    print(f"examples={metrics['n_examples']}")
+    print("k support_recall support_precision all_support answer_coverage")
+    for row in metrics["curve"]:
+        print(
+            f"{row['k']} {row['support_recall']:.3f} "
+            f"{row['support_precision']:.3f} {row['all_support_rate']:.3f} "
+            f"{row['answer_coverage']:.3f}"
+        )
+
+
+if __name__ == "__main__":
+    main()
