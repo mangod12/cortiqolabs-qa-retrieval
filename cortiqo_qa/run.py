@@ -26,16 +26,28 @@ def main() -> None:
         raise SystemExit("--ks values must be positive integers")
     examples = choose_examples(load_hotpot_dev(args.data_dir), max_examples=args.max_examples, seed=args.seed)
     results = retrieve_examples(examples)
-    metrics = write_reports(results, examples, args.output_dir, ks=tuple(args.ks))
+    title_aware_results = retrieve_examples(examples, include_titles=True)
+    metrics = write_reports(
+        results,
+        title_aware_results,
+        examples,
+        args.output_dir,
+        seed=args.seed,
+        ks=tuple(args.ks),
+    )
 
     print(f"examples={metrics['n_examples']}")
-    print("k support_recall support_precision all_support answer_coverage")
-    for row in metrics["curve"]:
-        print(
-            f"{row['k']} {row['support_recall']:.3f} "
-            f"{row['support_precision']:.3f} {row['all_support_rate']:.3f} "
-            f"{row['answer_coverage']:.3f}"
-        )
+    print("variant k support_recall support_precision all_support answer_coverage")
+    for variant, curve in (
+        ("text-only", metrics["curve"]),
+        ("title-aware", metrics["title_aware_curve"]),
+    ):
+        for row in curve:
+            print(
+                f"{variant} {row['k']} {row['support_recall']:.3f} "
+                f"{row['support_precision']:.3f} {row['all_support_rate']:.3f} "
+                f"{row['answer_coverage']:.3f}"
+            )
 
 
 if __name__ == "__main__":

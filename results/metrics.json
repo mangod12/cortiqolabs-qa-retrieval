@@ -1,0 +1,142 @@
+{
+  "n_examples": 1000,
+  "seed": 7,
+  "ks": [
+    1,
+    2,
+    3,
+    5,
+    10
+  ],
+  "failure_k": 5,
+  "curve": [
+    {
+      "k": 1,
+      "n": 1000,
+      "support_recall": 0.3865,
+      "support_precision": 0.773,
+      "support_f1": 0.5153333333333333,
+      "all_support_rate": 0.0,
+      "answer_coverage": 0.374
+    },
+    {
+      "k": 2,
+      "n": 1000,
+      "support_recall": 0.5695,
+      "support_precision": 0.5695,
+      "support_f1": 0.5695,
+      "all_support_rate": 0.255,
+      "answer_coverage": 0.558
+    },
+    {
+      "k": 3,
+      "n": 1000,
+      "support_recall": 0.66,
+      "support_precision": 0.441,
+      "support_f1": 0.5286000000000001,
+      "all_support_rate": 0.399,
+      "answer_coverage": 0.637
+    },
+    {
+      "k": 5,
+      "n": 1000,
+      "support_recall": 0.7675,
+      "support_precision": 0.30943333333333334,
+      "support_f1": 0.44040952380952386,
+      "all_support_rate": 0.564,
+      "answer_coverage": 0.737
+    },
+    {
+      "k": 10,
+      "n": 1000,
+      "support_recall": 1.0,
+      "support_precision": 0.20421666666666666,
+      "support_f1": 0.33730952380952384,
+      "all_support_rate": 1.0,
+      "answer_coverage": 0.976
+    }
+  ],
+  "title_aware_curve": [
+    {
+      "k": 1,
+      "n": 1000,
+      "support_recall": 0.425,
+      "support_precision": 0.85,
+      "support_f1": 0.5666666666666667,
+      "all_support_rate": 0.0,
+      "answer_coverage": 0.38
+    },
+    {
+      "k": 2,
+      "n": 1000,
+      "support_recall": 0.636,
+      "support_precision": 0.636,
+      "support_f1": 0.636,
+      "all_support_rate": 0.341,
+      "answer_coverage": 0.586
+    },
+    {
+      "k": 3,
+      "n": 1000,
+      "support_recall": 0.732,
+      "support_precision": 0.489,
+      "support_f1": 0.5862,
+      "all_support_rate": 0.496,
+      "answer_coverage": 0.67
+    },
+    {
+      "k": 5,
+      "n": 1000,
+      "support_recall": 0.819,
+      "support_precision": 0.33003333333333335,
+      "support_f1": 0.46983809523809533,
+      "all_support_rate": 0.649,
+      "answer_coverage": 0.748
+    },
+    {
+      "k": 10,
+      "n": 1000,
+      "support_recall": 1.0,
+      "support_precision": 0.20421666666666666,
+      "support_f1": 0.33730952380952384,
+      "all_support_rate": 1.0,
+      "answer_coverage": 0.976
+    }
+  ],
+  "failure_counts": {
+    "partial_multi_hop_context": 407,
+    "wrong_documents": 29,
+    "support_without_answer_string": 17
+  },
+  "title_aware_failure_counts": {
+    "partial_multi_hop_context": 340,
+    "support_without_answer_string": 24,
+    "wrong_documents": 11
+  },
+  "all_support_transitions": {
+    "gained": 110,
+    "lost": 25
+  },
+  "type_comparison": [
+    {
+      "question_type": "bridge",
+      "n": 799,
+      "all_support_rate_text_only": 0.5644555694618273,
+      "all_support_rate_title_aware": 0.5957446808510638,
+      "all_support_delta": 0.03128911138923651
+    },
+    {
+      "question_type": "comparison",
+      "n": 201,
+      "all_support_rate_text_only": 0.5621890547263682,
+      "all_support_rate_title_aware": 0.8606965174129353,
+      "all_support_delta": 0.29850746268656714
+    }
+  ],
+  "representative_failure": {
+    "question": "Which band was active the longest, Spirit of the West or Big Pig?",
+    "answer": "Spirit of the West",
+    "missing_support_titles": "Big Pig",
+    "top_titles": "Spirit of the West | 2016\u201317 Kansas Jayhawks men's basketball team | Big Pig Jig | Big Pig Gig | Jach'a Khuchi"
+  }
+}

@@ -21,13 +21,17 @@ class RetrievalResult:
     ranked_scores: tuple[float, ...]
 
 
-def retrieve_examples(examples: list[HotpotExample]) -> list[RetrievalResult]:
+def retrieve_examples(
+    examples: list[HotpotExample],
+    *,
+    include_titles: bool = False,
+) -> list[RetrievalResult]:
     if not examples:
         raise ValueError("At least one example is required")
-    return [retrieve_one(example) for example in examples]
+    return [retrieve_one(example, include_titles=include_titles) for example in examples]
 
 
-def retrieve_one(example: HotpotExample) -> RetrievalResult:
+def retrieve_one(example: HotpotExample, *, include_titles: bool = False) -> RetrievalResult:
     if not example.paragraphs:
         raise ValueError(f"Example {example.qid} has no paragraphs")
     vectorizer = TfidfVectorizer(
@@ -36,7 +40,10 @@ def retrieve_one(example: HotpotExample) -> RetrievalResult:
         ngram_range=(1, 2),
         min_df=1,
     )
-    paragraph_texts = [paragraph.text for paragraph in example.paragraphs]
+    paragraph_texts = [
+        f"{paragraph.title}. {paragraph.text}" if include_titles else paragraph.text
+        for paragraph in example.paragraphs
+    ]
     doc_matrix = vectorizer.fit_transform(paragraph_texts)
     query_matrix = vectorizer.transform([example.question])
     scores = linear_kernel(query_matrix, doc_matrix)[0]

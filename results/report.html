@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>The Missing Second Hop</title>
+  <style>
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 32px auto; padding: 0 24px; max-width: 1040px; color: #172033; }
+h1, h2 { margin-bottom: 8px; }
+.meta { color: #536078; }
+.table-wrap { max-width: 100%; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 680px; margin-top: 16px; }
+th, td { border: 1px solid #d7dce5; padding: 8px 10px; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { background: #f3f5f8; }
+svg { width: 100%; max-width: 860px; height: auto; border: 1px solid #d7dce5; }
+.baseline { color: #1d4ed8; }
+.title-aware { color: #047857; }
+@media (max-width: 540px) { body { margin: 20px auto; padding: 0 16px; } h1 { font-size: 1.75rem; } }
+</style>
+</head>
+<body>
+  <h1>The Missing Second Hop</h1>
+  <p class="meta">Text-only versus title-aware TF-IDF retrieval over 1000 HotpotQA distractor examples.</p>
+  <h2>Complete supporting-page retrieval</h2>
+  <svg viewBox="0 0 820 320" role="img" aria-label="Title-aware retrieval finds complete supporting evidence more often than text-only retrieval">
+    <line x1="50" y1="280" x2="780" y2="280" stroke="#657083" />
+    <line x1="50" y1="40" x2="50" y2="280" stroke="#657083" />
+    <polyline points="120.0,280.0 190.0,223.9 260.0,192.2 400.0,155.9 750.0,60.0" fill="none" stroke="#1d4ed8" stroke-width="4" />
+    <polyline points="120.0,280.0 190.0,205.0 260.0,170.9 400.0,137.2 750.0,60.0" fill="none" stroke="#047857" stroke-width="4" />
+    <text x="60" y="60" class="baseline">text-only</text>
+    <text x="60" y="82" class="title-aware">title-aware</text>
+    <text x="752" y="305">k</text>
+  </svg>
+  <div class="table-wrap"><table>
+    <thead><tr><th>k</th><th>text-only all support</th><th>title-aware all support</th><th>delta</th><th>text-only answer coverage</th><th>title-aware answer coverage</th></tr></thead>
+    <tbody><tr><td>1</td><td>0.000</td><td>0.000</td><td>+0.000</td><td>0.374</td><td>0.380</td></tr>
+<tr><td>2</td><td>0.255</td><td>0.341</td><td>+0.086</td><td>0.558</td><td>0.586</td></tr>
+<tr><td>3</td><td>0.399</td><td>0.496</td><td>+0.097</td><td>0.637</td><td>0.670</td></tr>
+<tr><td>5</td><td>0.564</td><td>0.649</td><td>+0.085</td><td>0.737</td><td>0.748</td></tr>
+<tr><td>10</td><td>1.000</td><td>1.000</td><td>+0.000</td><td>0.976</td><td>0.976</td></tr></tbody>
+  </table></div>
+  <h2>Where title signals help</h2>
+  <p>At k=5, complete support was gained for 110 questions and lost for 25.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>question type</th><th>n</th><th>text-only</th><th>title-aware</th><th>delta</th></tr></thead>
+    <tbody><tr><td>bridge</td><td>799</td><td>0.564</td><td>0.596</td><td>+0.031</td></tr>
+<tr><td>comparison</td><td>201</td><td>0.562</td><td>0.861</td><td>+0.299</td></tr></tbody>
+  </table></div>
+  <h2>Failure counts at k=5</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>failure</th><th>text-only</th><th>title-aware</th></tr></thead>
+    <tbody><tr><td>partial_multi_hop_context</td><td>407</td><td>340</td></tr>
+<tr><td>support_without_answer_string</td><td>17</td><td>24</td></tr>
+<tr><td>wrong_documents</td><td>29</td><td>11</td></tr></tbody>
+  </table></div>
+  <h2>Representative text-only failure</h2><p><strong>Question:</strong> Which band was active the longest, Spirit of the West or Big Pig?</p><p><strong>Missing support:</strong> Big Pig</p><p><strong>Retrieved:</strong> Spirit of the West | 2016–17 Kansas Jayhawks men&#x27;s basketball team | Big Pig Jig | Big Pig Gig | Jach&#x27;a Khuchi</p>
+</body>
+</html>

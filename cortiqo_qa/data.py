@@ -16,6 +16,9 @@ HOTPOT_HF_DEV_PARQUET_URL = (
     "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/main/"
     "distractor/validation-00000-of-00001.parquet"
 )
+HOTPOT_HF_DEV_PARQUET_SHA256 = "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6"
+OFFICIAL_DOWNLOAD_TIMEOUT_SECONDS = 10
+FALLBACK_DOWNLOAD_TIMEOUT_SECONDS = 90
 
 
 @dataclass(frozen=True)
@@ -50,7 +53,7 @@ def ensure_hotpot_dev(data_dir: Path) -> Path:
     path = data_dir / "hotpot_dev_distractor_v1.json"
     if path.exists():
         return path
-    _download(HOTPOT_DEV_DISTRACTOR_URL, path, timeout=30)
+    _download(HOTPOT_DEV_DISTRACTOR_URL, path, timeout=OFFICIAL_DOWNLOAD_TIMEOUT_SECONDS)
     return path
 
 
@@ -66,17 +69,41 @@ def ensure_hotpot_dev_parquet(data_dir: Path) -> Path:
     data_dir.mkdir(parents=True, exist_ok=True)
     path = data_dir / "hotpot_dev_distractor_hf.parquet"
     if path.exists():
+        _verify_sha256(path, HOTPOT_HF_DEV_PARQUET_SHA256)
         return path
-    _download(HOTPOT_HF_DEV_PARQUET_URL, path, timeout=90)
+    _download(
+        HOTPOT_HF_DEV_PARQUET_URL,
+        path,
+        timeout=FALLBACK_DOWNLOAD_TIMEOUT_SECONDS,
+        expected_sha256=HOTPOT_HF_DEV_PARQUET_SHA256,
+    )
     return path
 
 
-def _download(url: str, path: Path, timeout: int) -> None:
+def _download(
+    url: str,
+    path: Path,
+    timeout: int,
+    expected_sha256: str | None = None,
+) -> None:
     temp_path = path.with_suffix(path.suffix + ".tmp")
-    with urllib.request.urlopen(url, timeout=timeout) as response:
-        with temp_path.open("wb") as out:
-            shutil.copyfileobj(response, out)
-    temp_path.replace(path)
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as response:
+            with temp_path.open("wb") as out:
+                shutil.copyfileobj(response, out)
+        if expected_sha256:
+            _verify_sha256(temp_path, expected_sha256)
+        temp_path.replace(path)
+    except Exception:
+        temp_path.unlink(missing_ok=True)
+        raise
+
+
+def _verify_sha256(path: Path, expected: str) -> None:
+    with path.open("rb") as source:
+        actual = hashlib.file_digest(source, "sha256").hexdigest()
+    if actual != expected:
+        raise ValueError(f"Dataset checksum mismatch for {path}: expected {expected}, got {actual}")
 
 
 def parse_hotpot(path: Path) -> list[HotpotExample]:

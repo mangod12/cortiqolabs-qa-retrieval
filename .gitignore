@@ -1,6 +1,12 @@
 .venv/
 __pycache__/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 data/
 reports*/
+results/topk_examples.csv
+results/title_aware_topk_examples.csv
 *.egg-info/
