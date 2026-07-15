@@ -63,3 +63,4 @@ def test_report_failure_key_matches_requested_k(tmp_path):
     assert metrics["failure_k"] == 2
     assert "failure_counts" in metrics
     assert "failure_counts_at_k5" not in metrics
+    assert (tmp_path / "report.html").exists()

@@ -1,4 +1,4 @@
-# When Retrieval Hurts
+# More Context, Less Evidence
 
 Track: NLP / GenAI
 
@@ -40,6 +40,7 @@ Outputs:
 - `reports/failure_cases.csv` - concrete examples categorized by retrieval failure type
 - `reports/topk_examples.csv` - per-question top-k measurements
 - `reports/summary.md` - compact summary table
+- `reports/report.html` - browser-viewable top-k curve and failure summary
 
 ## Tests
 

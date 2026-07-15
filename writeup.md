@@ -1,4 +1,4 @@
-# When Retrieval Hurts: Investigating Failure Modes in RAG QA
+# More Context, Less Evidence: A HotpotQA Retrieval Failure Analysis
 
 I chose the NLP / GenAI track because it best matches my prior work with agents, retrieval, and applied AI systems. I used HotpotQA's distractor development set because each question comes with 10 candidate Wikipedia paragraphs and annotated supporting facts, which makes it possible to inspect retrieval failures instead of only reporting an answer score. The dataset is public and distributed under CC BY-SA 4.0; I used the official HotpotQA site/paper for framing and the Hugging Face mirror as a fallback download source.
 
