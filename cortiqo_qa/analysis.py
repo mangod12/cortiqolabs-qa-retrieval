@@ -38,6 +38,7 @@ def topk_frame(
             found_support = support.intersection(top_titles)
             top_text = " ".join(paragraphs_by_qid[result.qid][title] for title in top_titles)
             answer_covered = bool(answer) and answer in normalize_answer(top_text)
+            retrieved_count = max(len(top_titles), 1)
             rows.append(
                 {
                     "qid": result.qid,
@@ -49,7 +50,7 @@ def topk_frame(
                     "support_needed": len(support),
                     "support_found": len(found_support),
                     "support_recall": len(found_support) / max(len(support), 1),
-                    "support_precision": len(found_support) / max(k, 1),
+                    "support_precision": len(found_support) / retrieved_count,
                     "all_support_found": found_support == support,
                     "answer_covered": answer_covered,
                     "top_titles": " | ".join(top_titles),
@@ -112,7 +113,8 @@ def write_reports(
     output_dir.mkdir(parents=True, exist_ok=True)
     df = topk_frame(results, examples, ks)
     curve = curve_metrics(df)
-    failures = failure_frame(df, k=min(5, max(ks)))
+    failure_k = 5 if 5 in ks else max(ks)
+    failures = failure_frame(df, k=failure_k)
 
     df.to_csv(output_dir / "topk_examples.csv", index=False)
     curve.to_csv(output_dir / "topk_curve.csv", index=False)
@@ -121,8 +123,9 @@ def write_reports(
     metrics = {
         "n_examples": len(examples),
         "ks": list(ks),
+        "failure_k": failure_k,
         "curve": curve.to_dict(orient="records"),
-        "failure_counts_at_k5": failures["failure_type"].value_counts().to_dict(),
+        "failure_counts": failures["failure_type"].value_counts().to_dict(),
     }
     (output_dir / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     (output_dir / "summary.md").write_text(summary_markdown(metrics), encoding="utf-8")
@@ -146,8 +149,8 @@ def summary_markdown(metrics: dict[str, object]) -> str:
             f"{row['support_precision']:.3f} | {row['all_support_rate']:.3f} | "
             f"{row['answer_coverage']:.3f} |"
         )
-    lines.extend(["", "## Failure Counts at k=5", ""])
-    for name, count in metrics["failure_counts_at_k5"].items():
+    lines.extend(["", f"## Failure Counts at k={metrics['failure_k']}", ""])
+    for name, count in metrics["failure_counts"].items():
         lines.append(f"- {name}: {count}")
     lines.append("")
     return "\n".join(lines)

@@ -14,6 +14,12 @@ HotpotQA is a public multi-hop QA dataset with sentence-level supporting facts. 
 
 The runner first tries the official distractor dev JSON from the HotpotQA site. If that host is unavailable, it falls back to the Hugging Face parquet mirror for the same validation split.
 
+Sources:
+
+- HotpotQA official site: https://hotpotqa.github.io/
+- HotpotQA paper: https://aclanthology.org/D18-1259/
+- Hugging Face mirror: https://huggingface.co/datasets/hotpotqa/hotpot_qa
+
 ## Setup
 
 ```powershell

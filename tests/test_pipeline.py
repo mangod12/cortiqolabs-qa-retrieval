@@ -1,4 +1,5 @@
 from cortiqo_qa.analysis import curve_metrics, failure_frame, topk_frame
+from cortiqo_qa.analysis import write_reports
 from cortiqo_qa.data import HotpotExample, Paragraph, stable_doc_id
 from cortiqo_qa.retrieval import retrieve_examples
 
@@ -53,3 +54,12 @@ def test_failure_classifies_missing_second_hop():
     failures = failure_frame(df, k=1)
 
     assert failures["failure_type"].iloc[0] in {"partial_multi_hop_context", "wrong_documents"}
+
+
+def test_report_failure_key_matches_requested_k(tmp_path):
+    example = make_example()
+    metrics = write_reports(retrieve_examples([example]), [example], tmp_path, ks=(1, 2))
+
+    assert metrics["failure_k"] == 2
+    assert "failure_counts" in metrics
+    assert "failure_counts_at_k5" not in metrics

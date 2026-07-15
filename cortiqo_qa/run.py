@@ -20,6 +20,10 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    if args.max_examples < 1:
+        raise SystemExit("--max-examples must be at least 1")
+    if any(k < 1 for k in args.ks):
+        raise SystemExit("--ks values must be positive integers")
     examples = choose_examples(load_hotpot_dev(args.data_dir), max_examples=args.max_examples, seed=args.seed)
     results = retrieve_examples(examples)
     metrics = write_reports(results, examples, args.output_dir, ks=tuple(args.ks))
